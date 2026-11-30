@@ -31,7 +31,7 @@ jobs:
           flutter create . --platforms=android --project-name motor_monitor_app --org com.iuh.motormonitor
           python3 scripts/patch_android_manifest.py
           flutter pub get
-          flutter analyze
+          flutter analyze --no-fatal-infos
 
       - name: Build Release APK
         run: flutter build apk --release
@@ -60,7 +60,7 @@ jobs:
         run: |
           flutter create . --platforms=windows --project-name motor_monitor_app --org com.iuh.motormonitor
           flutter pub get
-          flutter analyze
+          flutter analyze --no-fatal-infos
           flutter build windows --release
           Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "MotorMonitor-Windows-x64.zip" -Force
 

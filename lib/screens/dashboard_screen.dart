@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../models/motor_data.dart';
 import '../services/motor_controller.dart';
 import '../widgets/charts.dart';
@@ -274,9 +274,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.11),
+        color: color.withValues(alpha: 0.11),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.45), width: 1.3),
+        border: Border.all(color: color.withValues(alpha: 0.45), width: 1.3),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -358,7 +358,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final ctrl = widget.controller;
     return Card(
       elevation: 0,
-      color: Theme.of(context).colorScheme.secondaryContainer.withOpacity(0.5),
+      color: Theme.of(context).colorScheme.secondaryContainer.withValues(alpha: 0.5),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Wrap(
@@ -467,7 +467,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: cs.outlineVariant.withOpacity(0.6)),
+            side: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.6)),
           ),
           child: Column(
             children: [
@@ -543,7 +543,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: cs.outlineVariant.withOpacity(0.6)),
+            side: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.6)),
           ),
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -605,7 +605,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: cs.outlineVariant.withOpacity(0.6)),
+            side: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.6)),
           ),
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -722,7 +722,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: cs.outlineVariant.withOpacity(0.6)),
+            side: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.6)),
           ),
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -869,7 +869,7 @@ class _KpiTile extends StatelessWidget {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: cs.outlineVariant.withOpacity(0.55)),
+        side: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.55)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -924,7 +924,7 @@ class _StatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.12),
+        color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
@@ -951,7 +951,7 @@ class _InfoKV extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: cs.surfaceContainerHighest.withOpacity(0.45),
+        color: cs.surfaceContainerHighest.withValues(alpha: 0.45),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(

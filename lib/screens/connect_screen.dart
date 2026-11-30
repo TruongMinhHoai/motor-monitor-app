@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../services/motor_controller.dart';
 
 /// Màn hình kết nối 1 chạm gọn gàng, tối ưu cho cả Điện thoại và Máy tính
@@ -44,7 +44,7 @@ class _ConnectScreenState extends State<ConnectScreen> {
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(24),
-                  side: BorderSide(color: cs.outlineVariant.withOpacity(0.7)),
+                  side: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.7)),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(28),
@@ -100,7 +100,7 @@ class _ConnectScreenState extends State<ConnectScreen> {
                       Container(
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: cs.surfaceContainerHighest.withOpacity(0.5),
+                          color: cs.surfaceContainerHighest.withValues(alpha: 0.5),
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: const Column(
@@ -127,10 +127,10 @@ class _ConnectScreenState extends State<ConnectScreen> {
                         Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFDC2626).withOpacity(0.1),
+                            color: const Color(0xFFDC2626).withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                              color: const Color(0xFFDC2626).withOpacity(0.4),
+                              color: const Color(0xFFDC2626).withValues(alpha: 0.4),
                             ),
                           ),
                           child: Row(

@@ -1,4 +1,4 @@
-import 'dart:math' as math;
+﻿import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../models/motor_data.dart';
 
@@ -19,7 +19,7 @@ class IsoGaugeCard extends StatelessWidget {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: cs.outlineVariant.withOpacity(0.6)),
+        side: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.6)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -37,7 +37,7 @@ class IsoGaugeCard extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: zoneColor.withOpacity(0.14),
+                    color: zoneColor.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
@@ -212,7 +212,7 @@ class FftSpectrumCard extends StatelessWidget {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: cs.outlineVariant.withOpacity(0.6)),
+        side: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.6)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -271,7 +271,7 @@ class FftSpectrumCard extends StatelessWidget {
                 painter: _FftPainter(
                   frame: frame,
                   velocityMode: velocityMode,
-                  gridColor: cs.outlineVariant.withOpacity(0.45),
+                  gridColor: cs.outlineVariant.withValues(alpha: 0.45),
                   labelColor: cs.onSurfaceVariant,
                 ),
               ),
@@ -388,7 +388,7 @@ class _FftPainter extends CustomPainter {
       if (freq <= 2.0 || freq > maxFreq) return;
       final x = padL + (freq / maxFreq) * plotW;
       final p = Paint()
-        ..color = color.withOpacity(0.8)
+        ..color = color.withValues(alpha: 0.8)
         ..strokeWidth = 1.5;
       for (double y = padT; y < padT + plotH; y += 7) {
         canvas.drawLine(
@@ -473,7 +473,7 @@ class TrendChartCard extends StatelessWidget {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: cs.outlineVariant.withOpacity(0.6)),
+        side: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.6)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -502,7 +502,7 @@ class TrendChartCard extends StatelessWidget {
                   trend: trend,
                   alarmMm: alarmMm,
                   isoBC: isoBC,
-                  gridColor: cs.outlineVariant.withOpacity(0.45),
+                  gridColor: cs.outlineVariant.withValues(alpha: 0.45),
                   labelColor: cs.onSurfaceVariant,
                 ),
               ),
@@ -564,7 +564,7 @@ class _TrendPainter extends CustomPainter {
     // Đường ngưỡng Alarm (đỏ nét đứt)
     final yAlarm = padT + plotH - (alarmMm / maxY).clamp(0.0, 1.0) * plotH;
     final alarmPaint = Paint()
-      ..color = const Color(0xFFDC2626).withOpacity(0.85)
+      ..color = const Color(0xFFDC2626).withValues(alpha: 0.85)
       ..strokeWidth = 1.4;
     for (double x = padL; x < padL + plotW; x += 8) {
       canvas.drawLine(
@@ -595,7 +595,7 @@ class _TrendPainter extends CustomPainter {
 
     canvas.drawPath(
       fill,
-      Paint()..color = const Color(0xFF2563EB).withOpacity(0.12),
+      Paint()..color = const Color(0xFF2563EB).withValues(alpha: 0.12),
     );
     canvas.drawPath(
       path,
