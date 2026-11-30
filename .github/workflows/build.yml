@@ -1,0 +1,71 @@
+name: Build Motor Monitor App (Android APK & Windows EXE)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build_android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Generate Android runner & patch manifest
+        working-directory: .
+        run: |
+          flutter create . --platforms=android --project-name motor_monitor_app --org com.iuh.motormonitor
+          python3 scripts/patch_android_manifest.py
+          flutter pub get
+          flutter analyze
+
+      - name: Build Release APK
+        run: flutter build apk --release
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MotorMonitor-Android-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+  build_windows:
+    name: Build Windows EXE
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Generate Windows runner & build Release EXE
+        shell: pwsh
+        run: |
+          flutter create . --platforms=windows --project-name motor_monitor_app --org com.iuh.motormonitor
+          flutter pub get
+          flutter analyze
+          flutter build windows --release
+          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "MotorMonitor-Windows-x64.zip" -Force
+
+      - name: Upload Windows EXE bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: MotorMonitor-Windows-EXE
+          path: MotorMonitor-Windows-x64.zip
